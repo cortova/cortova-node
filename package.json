@@ -1,0 +1,41 @@
+{
+  "name": "@cortova/sdk",
+  "version": "0.1.0",
+  "description": "Official Node.js / TypeScript SDK for the Cortova CRM API.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "cortova",
+    "crm",
+    "sdk",
+    "api"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cortova/cortova-node.git"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

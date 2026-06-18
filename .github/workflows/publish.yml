@@ -1,0 +1,46 @@
+# Publish @cortova/sdk to npm on tag push.
+#
+# Setup:
+#   1. Push the contents of sdks/node/ to a public GitHub repo (e.g. cortova/cortova-node).
+#   2. In that repo's Settings → Secrets and variables → Actions, add NPM_TOKEN (an npm automation
+#      token with read+write on @cortova). Required.
+#   3. Tag a release: `git tag v0.2.0 && git push --tags`. This workflow takes it from there.
+#
+# Tags must match v*.*.* (semver). The job bumps package.json to match the tag, builds, publishes.
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      # Pin package.json version to the tag (strips the leading 'v').
+      - name: Sync package.json to tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          npm pkg set version="$VERSION"
+
+      - name: Install
+        run: npm ci || npm install
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
